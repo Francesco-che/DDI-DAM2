@@ -25,7 +25,11 @@ public class TestRellotgeFrame extends javax.swing.JFrame {
         //Spinners
         jSpinnerHoras.setModel(new SpinnerNumberModel(12, 0, 23, 1));
         jSpinnerMinutos.setModel(new SpinnerNumberModel(0, 0, 59, 1));
-        chkFormat24.setSelected(true);
+        jCheckBoxFormat24.setSelected(true);
+        
+        jCheckBoxFormat24.addActionListener(e -> {
+            rellotgeDigital1.setFormat24Hores(jCheckBoxFormat24.isSelected());
+        });
     }
 
     /**
