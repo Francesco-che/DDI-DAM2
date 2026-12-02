@@ -34,7 +34,7 @@ public class RellotgeDigital extends JLabel implements Serializable {
 
     public RellotgeDigital() { // estilo del reloj
         setHorizontalAlignment(SwingConstants.CENTER);
-        setFont(new Font("Monospaced", Font.BOLD, 24));
+        setFont(new Font("Arial", Font.BOLD, 36));
         actualitzarHora();
 
         timer = new Timer(1000, (ActionEvent e) -> {
