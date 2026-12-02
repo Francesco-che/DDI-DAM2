@@ -4,6 +4,7 @@
  */
 package test;
 
+import javax.swing.JOptionPane;
 import javax.swing.SpinnerNumberModel;
 
 /**
@@ -29,6 +30,20 @@ public class TestRellotgeFrame extends javax.swing.JFrame {
         
         jCheckBoxFormat24.addActionListener(e -> {
             rellotgeDigital1.setFormat24Hores(jCheckBoxFormat24.isSelected());
+        });
+        
+        jCheckBoxProgramarAlarma.addActionListener(e -> {
+            int hora = (int) jSpinnerHoras.getValue();
+            int minut = (int) jSpinnerMinutos.getValue();
+            String msg = jTextField1.getText().trim();
+
+            rellotgeDigital1.setHoraAlarma(hora);
+            rellotgeDigital1.setMinutAlarma(minut);
+            rellotgeDigital1.setMissatgeAlarma(msg.isEmpty() ? "Alarma!" : msg);
+            rellotgeDigital1.setAlarmaActiva(jCheckBoxAlarmaActiva.isSelected());
+
+            JOptionPane.showMessageDialog(this, "Alarma configurada per a les "
+                    + String.format("%02d:%02d", hora, minut));
         });
     }
 
