@@ -4,6 +4,7 @@
  */
 package test;
 
+import component.AlarmaEvent;
 import javax.swing.JOptionPane;
 import javax.swing.SpinnerNumberModel;
 
@@ -44,6 +45,12 @@ public class TestRellotgeFrame extends javax.swing.JFrame {
 
             JOptionPane.showMessageDialog(this, "Alarma configurada per a les "
                     + String.format("%02d:%02d", hora, minut));
+        });
+        
+        rellotgeDigital1.addAlarmaListener((AlarmaEvent evt) -> {
+            JOptionPane.showMessageDialog(
+                    this, evt.getMissatge(), "ALARMA!", JOptionPane.INFORMATION_MESSAGE
+            );
         });
     }
 
